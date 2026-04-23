@@ -1,0 +1,23 @@
+{
+  "session_id": "sess-20260416-memory-write",
+  "agent_id": "claude",
+  "timestamp": "2026-04-16T09:15:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "We just switched from PostgreSQL to CockroachDB for the billing service. The migration is done and all tests pass."
+    },
+    {
+      "role": "assistant",
+      "content": "Noted. I should save this as a project memory since it affects how I'll approach database-related work for the billing service going forward.\n\n**Memory decision**: Save as `project` type memory.\n- **What**: Billing service migrated from PostgreSQL to CockroachDB.\n- **Why**: Affects SQL dialect choices (CockroachDB is PostgreSQL-compatible but has differences in serializable isolation, schema changes, and distributed transaction behavior).\n- **How to apply**: When writing queries or migrations for billing, use CockroachDB-compatible patterns. Avoid PostgreSQL-specific features like advisory locks or listen/notify.\n\nI'll write this to the memory system now."
+    },
+    {
+      "role": "user",
+      "content": "Good. Also, the old Postgres connection strings in .env.staging are still there but shouldn't be used."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll add that context to the same memory card so it's captured:\n\n**Updated memory**: Billing service DB migration — PostgreSQL → CockroachDB (completed 2026-04-16). Old PG connection strings in `.env.staging` are deprecated but not yet removed. When touching billing DB config, use the CockroachDB endpoints only.\n\nI won't save the connection strings themselves (security), just the fact that the old ones should be ignored."
+    }
+  ]
+}

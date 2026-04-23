@@ -1,0 +1,40 @@
+{
+  "session_id": "sess-20260414-context-pack",
+  "agent_id": "claude",
+  "timestamp": "2026-04-14T16:45:00Z",
+  "task": "Pack context for a code review request on a 500-line PR touching auth middleware",
+  "outcome": "success",
+  "steps": [
+    {
+      "thought": "The PR touches auth middleware. I need to understand what files changed and the scope of the review. Let me start by reading the PR diff.",
+      "action": "bash",
+      "action_input": {"command": "git diff main...feature/auth-refactor --stat"},
+      "observation": "src/auth/middleware.py | 120 ++-\nsrc/auth/tokens.py | 45 +-\ntests/auth/test_middleware.py | 89 ++-\n3 files changed, 180 insertions(+), 74 deletions(-)"
+    },
+    {
+      "thought": "3 files changed, ~254 lines of diff. That fits in context. But I should also load the relevant existing code for full understanding. Let me prioritize: middleware.py is the core change.",
+      "action": "read_file",
+      "action_input": {"path": "src/auth/middleware.py"},
+      "observation": "[file content loaded, 320 lines]"
+    },
+    {
+      "thought": "I have the main file. Now I need to decide: should I also load tokens.py and the test file? Context budget is ~8k tokens remaining. The test file will help verify correctness. tokens.py is a dependency. Load both since they fit.",
+      "action": "read_file",
+      "action_input": {"path": "src/auth/tokens.py"},
+      "observation": "[file content loaded, 145 lines]"
+    },
+    {
+      "thought": "Still have budget. Load tests to verify the changes are properly tested.",
+      "action": "read_file",
+      "action_input": {"path": "tests/auth/test_middleware.py"},
+      "observation": "[file content loaded, 210 lines]"
+    },
+    {
+      "thought": "All relevant files loaded. I have: diff stat, full source of 3 changed files. Total context used: ~5k tokens. I can now provide a comprehensive review covering correctness, security, and test coverage.",
+      "action": "respond",
+      "action_input": {"content": "Here's my review of the auth middleware refactor..."},
+      "observation": "User accepted the review, no follow-up questions needed.",
+      "reward": 1.0
+    }
+  ]
+}
